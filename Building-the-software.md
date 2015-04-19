@@ -1,4 +1,4 @@
-#Create a dedicated email address
+###Create a dedicated email address
 
 Resource: [Adafruit](https://learn.adafruit.com/raspberry-pi-e-mail-notifier-using-leds/overview)
 
@@ -6,7 +6,7 @@ This address needs to be specific for your device. So if your name is John and t
 
     john_RPi_1@gmail.com
 
-#Prepare Python
+###Prepare Python
 
     sudo apt-get install python-dev
     sudo apt-get install python-pip
