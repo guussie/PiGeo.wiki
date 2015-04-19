@@ -4,7 +4,7 @@ Resource: [Adafruit](https://learn.adafruit.com/raspberry-pi-e-mail-notifier-usi
 
 This address needs to be specific for your device. So if your name is John and this is your first RPi device, you could create an email address:
 
-  john_RPi_1@gmail.com
+    john_RPi_1@gmail.com
 
 #Prepare Python
 
