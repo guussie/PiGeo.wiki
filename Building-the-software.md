@@ -13,3 +13,29 @@ This address needs to be specific for your device. So if your name is John and t
     sudo pip install feedparser
     sudo easy_install -U distribute
 
+Using pagekite
+
+Create an account on www.pagekite.net
+
+Install on Raspberry Pi:
+
+     curl -s https://pagekite.net/pk/ | sudo bash
+
+Edit the configuration file:
+
+     sudo nano .pagekite.rc
+
+Enter the name of your kite as well as the secret key
+
+Then run the kite:
+
+     pagekite.py mykitename.pagekite.me
+
+Now you have access to the player from outside your network:
+
+     mykitename.pagekite.me
+
+To switch off the player from outside your network, issue the following command:
+
+     curl http://mykitename.pagekite.me/myapp/mediaplayer/setStandbyMode?value=true
+
