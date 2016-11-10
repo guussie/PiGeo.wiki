@@ -13,7 +13,7 @@ This address needs to be specific for your device. So if your name is John and t
     sudo pip install feedparser
     sudo easy_install -U distribute
 
-Using pagekite
+###Using pagekite
 
 Create an account on www.pagekite.net
 
