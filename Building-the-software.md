@@ -39,3 +39,15 @@ To switch off the player from outside your network, issue the following command:
 
      curl http://mykitename.pagekite.me/myapp/mediaplayer/setStandbyMode?value=true
 
+Security:
+
+You can add a user name and password to the web page by issuing the following command:
+
+     pagekite.py 80 mykitename.pagekite.me +password/user=foo
+
+Where "user" is the user name and "foo" the password.
+
+You can then access this page directly using the following url:
+
+     http://user:foo@mykitename.pagekite.me
+
