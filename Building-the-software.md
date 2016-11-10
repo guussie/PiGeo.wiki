@@ -19,17 +19,40 @@ Create an account on www.pagekite.net
 
 Install on Raspberry Pi:
 
-     curl -s https://pagekite.net/pk/ | sudo bash
+     sudo nano /etc/apt/sources.list
 
-Edit the configuration file:
+Edit the file by adding this one:
 
-     sudo nano .pagekite.rc
+     deb http://pagekite.net/pk/deb/ pagekite main | sudo tee -a /etc/apt/sources.list
 
-Enter the name of your kite as well as the secret key
+Add the PageKite packaging key to your key-ring
+     sudo apt-key adv --recv-keys --keyserver keys.gnupg.net AED248B1C7B2CAC3
 
-Then run the kite:
+Update the package
 
-     pagekite.py mykitename.pagekite.me
+     sudo apt-get update
+
+Install pagekite !
+
+     sudo apt-get install pagekite
+
+Edit the systems startup file with your configuration settings
+
+(Source: [https://pagekite.net/wiki/Howto/GNULinux/ConfigureYourSystem/](https://pagekite.net/wiki/Howto/GNULinux/ConfigureYourSystem/))
+
+     sudo nano /etc/pagekite.d/10_account.rc
+
+Replace "NAME.pagekite.me" with the name of one of your pagekites
+
+Replace "YOURSECRET" with the shared secret value from pagekite.net/home/
+
+Remove the line "abort_not_configured" and the comment above it.
+
+     sudo cp /etc/pagekite.d/80_httpd.rc.sample /etc/pagekite.d/80_httpd.rc
+
+Start/Restart page kite:
+
+     sudo invoke-rc.d page kite restart
 
 Now you have access to the player from outside your network:
 
@@ -39,7 +62,9 @@ To switch off the player from outside your network, issue the following command:
 
      curl http://mykitename.pagekite.me/myapp/mediaplayer/setStandbyMode?value=true
 
-Security:
+     sudo reboot
+
+##Security (this is not working properly at this stage):
 
 You can add a user name and password to the web page by issuing the following command:
 
